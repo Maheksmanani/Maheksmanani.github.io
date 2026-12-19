@@ -673,17 +673,20 @@
     <div class="contact-grid reveal">
       <div class="contact-form-card">
         <div class="contact-card-title">Send a Message</div>
-        <!-- IMPORTANT: replace the form ID below with your own from formspree.io (it looks like /f/xyzabcde) -->
-        <form id="contactForm" action="https://formspree.io/f/mmanani" method="POST">
-          <input type="hidden" name="_subject" value="Portfolio Contact – Mahek Manani">
-          <input type="text" name="_gotcha" class="hidden-field" tabindex="-1" autocomplete="off">
+        <!-- Messages are emailed to maheksmanani@gmail.com through FormSubmit (no account needed).
+             The very first message sends you a one-time activation email: click the link in it once. -->
+        <form id="contactForm" action="https://formsubmit.co/ajax/maheksmanani@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New message from your portfolio">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" class="hidden-field" tabindex="-1" autocomplete="off">
           <div class="form-group">
             <label for="cf-name">Name</label>
             <input type="text" id="cf-name" name="name" required>
           </div>
           <div class="form-group">
             <label for="cf-email">Email</label>
-            <input type="email" id="cf-email" name="_replyto" required>
+            <input type="email" id="cf-email" name="email" required>
           </div>
           <div class="form-group">
             <label for="cf-message">Message</label>
@@ -810,11 +813,11 @@
         body: new FormData(this),
         headers: { Accept: 'application/json' }
       });
-      btn.innerHTML = r.ok ? '<i class="fas fa-check"></i> Sent!' : '<i class="fas fa-times"></i> Try Again';
+      btn.innerHTML = r.ok ? '<i class="fas fa-check"></i> Sent!' : '<i class="fas fa-times"></i> Not sent, email me directly';
       btn.style.background = r.ok ? '#16a34a' : '#dc2626';
       if (r.ok) this.reset();
     } catch (err) {
-      btn.innerHTML = '<i class="fas fa-times"></i> Try Again';
+      btn.innerHTML = '<i class="fas fa-times"></i> Not sent, email me directly';
       btn.style.background = '#dc2626';
     }
     setTimeout(() => {
